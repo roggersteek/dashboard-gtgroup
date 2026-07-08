@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GT Group Colombia</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .stat-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .services-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .services-section h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-card p {
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .chart-container h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+
+        .info-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏢 GT GROUP COLOMBIA</h1>
+            <p>Tecnología al servicio de la gente - Transformación Digital</p>
+            <p style="margin-top: 10px; font-size: 1em; color: #888;">📍 Bogotá, Colombia | 🌐 Cobertura Nacional</p>
+        </header>
+
+        <!-- Estadísticas Principales -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <h3>14+</h3>
+                <p>Años de Experiencia en TIC's</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🤝</div>
+                <h3>35+</h3>
+                <p>Alianzas Estratégicas</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🗺️</div>
+                <h3>1,121</h3>
+                <p>Municipios con Cobertura</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">😊</div>
+                <h3>400+</h3>
+                <p>Clientes Satisfechos</p>
+            </div>
+        </div>
+
+        <!-- Servicios Principales -->
+        <div class="services-section">
+            <h2>🚀 Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>💻 Microinformática</h3>
+                    <p>Instalación, gestión, mantenimiento y soporte de dispositivos y sistemas informáticos para PYMES. Aseguramos que todos los componentes funcionen correctamente.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🖨️ Soluciones de Impresión</h3>
+                    <p>Gestión integral del ciclo de vida de documentos: creación, impresión, digitalización y almacenamiento. Optimizamos tus operaciones de impresión.</p>
+                </div>
+                <div class="service-card">
+                    <h3>☎️ Voz y Telefonía</h3>
+                    <p>Soluciones robustas, confiables y adaptables que optimizan la comunicación empresarial con experiencia en tecnología y telecomunicaciones.</p>
+                </div>
+                <div class="service-card">
+                    <h3>☀️ Energía Solar Fotovoltaica</h3>
+                    <p>Diseño, instalación y mantenimiento de sistemas solares personalizados para hogares y empresas. Reduce costos y logra independencia energética.</p>
+                </div>
+                <div class="service-card">
+                    <h3>⚙️ Servicios Gestionados</h3>
+                    <p>Administración y soporte integral de infraestructura tecnológica: monitoreo continuo, mantenimiento preventivo, redes, seguridad y sistemas en la nube.</p>
+                </div>
+                <div class="service-card">
+                    <h3>📱 Aplicaciones</h3>
+                    <p>Diseño, implementación y gestión de aplicaciones empresariales personalizadas que optimizan procesos y mejoran la experiencia del usuario.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>📊 Distribución de Servicios</h3>
+                <canvas id="servicesChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>🎯 Segmentos de Clientes</h3>
+                <canvas id="clientsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Información de la Empresa -->
+        <div class="info-section">
+            <h2>📋 Información de la Empresa</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>🏢 Razón Social</h4>
+                    <p>GT GROUP S.A.S.</p>
+                </div>
+                <div class="info-item">
+                    <h4>📍 Ubicación Principal</h4>
+                    <p>Bogotá D.C., Colombia<br>Calle 30 A 6 22 ED SAN MARTIN</p>
+                </div>
+                <div class="info-item">
+                    <h4>👥 Tamaño de Empresa</h4>
+                    <p>51 a 200 empleados<br>62 empleados activos (2026)</p>
+                </div>
+                <div class="info-item">
+                    <h4>💰 Ingresos Estimados</h4>
+                    <p>$2 millones USD</p>
+                </div>
+                <div class="info-item">
+                    <h4>🎯 Misión</h4>
+                    <p>Empoderar empresas y personas a través de la Transformación Digital, siendo un aliado tecnológico para el crecimiento de nuestros clientes.</p>
+                </div>
+                <div class="info-item">
+                    <h4>🎯 Visión 2027</h4>
+                    <p>Consolidarnos como empresa líder en servicios tecnológicos a nivel nacional con innovación permanente y servicios de calidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cobertura y Alianzas -->
+        <div class="info-section">
+            <h2>🌍 Cobertura y Alianzas</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>🗺️ Cobertura Técnica</h4>
+                    <p>Presencia en <strong>1,121 municipios</strong> de Colombia, garantizando soporte técnico en todo el territorio nacional.</p>
+                </div>
+                <div class="info-item">
+                    <h4>🤝 Alianzas Estratégicas</h4>
+                    <p>Más de <strong>35 alianzas</strong> con proveedores tecnológicos líderes para ofrecer las mejores soluciones del mercado.</p>
+                </div>
+                <div class="info-item">
+                    <h4>🎓 Enfoque</h4>
+                    <p>Especializados en <strong>PYMES</strong> y empresas que buscan optimizar sus procesos tecnológicos y reducir costos operativos.</p>
+                </div>
+                <div class="info-item">
+                    <h4>💡 Valor Agregado</h4>
+                    <p>Más que un proveedor, somos un <strong>aliado estratégico</strong> que asesora y apoya el crecimiento de tu compañía.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Dashboard creado para GT Group Colombia | Proyecto Académico - Ingeniería de Sistemas</p>
+            <p>🌐 www.gtgroupcolombia.com | 📧 contacto@gtgroupcolombia.com</p>
+        </footer>
+    </div>
+
+    <script>
+        // Gráfico de Distribución de Servicios
+        const servicesCtx = document.getElementById('servicesChart').getContext('2d');
+        new Chart(servicesCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Microinformática', 'Impresión', 'Voz y Telefonía', 'Energía Solar', 'Servicios Gestionados', 'Aplicaciones'],
+                datasets: [{
+                    data: [25, 20, 15, 15, 15, 10],
+                    backgroundColor: [
+                        '#667eea',
+                        '#764ba2',
+                        '#f093fb',
+                        '#f5576c',
+                        '#4facfe',
+                        '#00f2fe'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Gráfico de Segmentos de Clientes
+        const clientsCtx = document.getElementById('clientsChart').getContext('2d');
+        new Chart(clientsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['PYMES', 'Empresas Medianas', 'Grandes Empresas', 'Hogares'],
+                datasets: [{
+                    label: 'Porcentaje de Clientes',
+                    data: [45, 30, 15, 10],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(118, 75, 162, 0.8)',
+                        'rgba(240, 147, 251, 0.8)',
+                        'rgba(79, 172, 254, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(118, 75, 162, 1)',
+                        'rgba(240, 147, 251, 1)',
+                        'rgba(79, 172, 254, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
